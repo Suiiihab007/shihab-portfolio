@@ -7,7 +7,6 @@ import {
   Github, Linkedin, Mail, ArrowUpRight, Menu, X, Sun, Moon, Facebook, Instagram, Volume2, VolumeX
 } from 'lucide-react'
 
-import Intro from './components/Intro.jsx'
 import ProjectModal from './components/ProjectModal.jsx'
 import ViewCount from './components/ViewCount.jsx'
 import { projects, skills, contact } from './data.js'
@@ -29,7 +28,7 @@ export default function App() {
     else playMusic()
     try { localStorage.setItem('music', playing ? 'off' : 'on') } catch {}
   }
-  const [stage, setStage] = useState('intro')
+  const [stage, setStage] = useState('home')
   const [activeProject, setActiveProject] = useState(null)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -40,6 +39,20 @@ export default function App() {
     document.documentElement.dataset.theme = theme
     try { localStorage.setItem('theme', theme) } catch {}
   }, [theme])
+
+  // No intro screen: play at once if the browser allows it, otherwise on the first click or key press.
+  useEffect(() => {
+    if (stored('music', 'on') !== 'on') return
+    const stop = () => { window.removeEventListener('click', first); window.removeEventListener('keydown', first) }
+    const first = e => {
+      if (!e.target.closest?.('.music-toggle')) playMusic()
+      stop()
+    }
+    window.addEventListener('click', first)
+    window.addEventListener('keydown', first)
+    playMusic()
+    return stop
+  }, [])
 
   const nav = ['Home', 'Projects', 'Skills', 'About', 'Contact']
 
@@ -64,11 +77,7 @@ export default function App() {
         {theme === 'day' ? <Moon size={18} /> : <Sun size={18} />}
       </button>
 
-      <AnimatePresence mode="wait">
-        {stage === 'intro' && (
-          <Intro key="intro" audio={audio} music={stored('music', 'on') === 'on'} onDone={() => { setStage('home'); window.scrollTo(0, 0) }} />
-        )}
-      </AnimatePresence>
+      
 
       {stage === 'home' && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
