@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 
 import ProjectModal from './components/ProjectModal.jsx'
+import Intro from './components/Intro.jsx'
 import ViewCount from './components/ViewCount.jsx'
 import { projects, skills, contact } from './data.js'
 
@@ -28,7 +29,7 @@ export default function App() {
     else playMusic()
     try { localStorage.setItem('music', playing ? 'off' : 'on') } catch {}
   }
-  const [stage, setStage] = useState('home')
+  const [stage, setStage] = useState('intro')
   const [activeProject, setActiveProject] = useState(null)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -40,17 +41,18 @@ export default function App() {
     try { localStorage.setItem('theme', theme) } catch {}
   }, [theme])
 
-  // No intro screen: play at once if the browser allows it, otherwise on the first click or key press.
+  // If sound was blocked, only start the music on the first click or key press; nothing replays.
   useEffect(() => {
     if (stored('music', 'on') !== 'on') return
     const stop = () => { window.removeEventListener('click', first); window.removeEventListener('keydown', first) }
     const first = e => {
-      if (!e.target.closest?.('.music-toggle')) playMusic()
+      if (!e.target.closest?.('.music-toggle') && audio.current.paused) {
+        playMusic()
+      }
       stop()
     }
     window.addEventListener('click', first)
     window.addEventListener('keydown', first)
-    playMusic()
     return stop
   }, [])
 
@@ -78,6 +80,12 @@ export default function App() {
       </button>
 
       
+
+      <AnimatePresence>
+        {stage === 'intro' && (
+          <Intro key="intro" audio={audio} music={stored('music', 'on') === 'on'} onDone={() => { setStage('home'); window.scrollTo(0, 0) }} />
+        )}
+      </AnimatePresence>
 
       {stage === 'home' && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>

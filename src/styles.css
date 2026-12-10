@@ -84,3 +84,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 .section h2,.contact-section h2{font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.1;margin:14px 0}:lang(bn) :is(.section h2,.contact-section h2){font-weight:700;line-height:1.3}
 .site-header{justify-content:flex-end}.education-card+.education-card{border-top:0}.education-mark{min-width:58px}.contact-section .socials{max-width:1000px}
 .views{display:inline-flex;align-items:center;gap:7px;font:700 12px var(--mono);color:var(--deep)}
+.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,#ff9d0a,#c6420b 55%,#5c1902);color:#fff8ec}
+.intro h1{margin:0;font:400 clamp(90px,24vw,360px)/1.2 var(--head)}
+.intro img{position:absolute;bottom:0;height:72%;max-width:100%;object-fit:contain;object-position:bottom}
